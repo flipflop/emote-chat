@@ -1,0 +1,11 @@
+{
+  "mirroredAt": "2026-07-24T05:02:39Z",
+  "files": {
+    "moonshine/model/tiny-en/quantized/encoder_model.ort": { "url": "https://download.moonshine.ai/model/tiny-en/quantized/encoder_model.ort", "etag": "50f40e9f86df64e07c5804aaffe614ef", "bytes": 8159184 },
+    "moonshine/model/tiny-en/quantized/decoder_model_merged.ort": { "url": "https://download.moonshine.ai/model/tiny-en/quantized/decoder_model_merged.ort", "etag": "18944011c960bf7267c7e637d323157d", "bytes": 58327224 },
+    "moonshine/scripts/ten_vad.wasm": { "url": "https://download.moonshine.ai/scripts/ten_vad.wasm", "etag": "7119c32a1c1105a99e94625dca733137", "bytes": 283349 },
+    "moonshine/scripts/audio-capture.worklet.js": { "url": "https://download.moonshine.ai/scripts/audio-capture.worklet.js", "etag": "1cb16db903c45a7e4866276935c318b4", "bytes": 2056 },
+    "onnx/ort-wasm-simd-threaded.jsep.mjs": { "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort-wasm-simd-threaded.jsep.mjs", "etag": "W/ae85-mc37Ev8JCSaSvIBScmmEyqva0No", "bytes": 44677 },
+    "onnx/ort-wasm-simd-threaded.jsep.wasm": { "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort-wasm-simd-threaded.jsep.wasm", "etag": "W/14dbe58-a9kKW96nRVQIcLywZoAWybQlpls", "bytes": 21872216 }
+  }
+}

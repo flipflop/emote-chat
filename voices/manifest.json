@@ -1,0 +1,32 @@
+{
+  "neutral": {
+    "file": "neutral.safetensors",
+    "source": "hf://kyutai/tts-voices/expresso/ex04-ex03_default_002_channel2_239s.wav",
+    "speaker": "ex03",
+    "license": "CC-BY-NC-4.0"
+  },
+  "happy": {
+    "file": "happy.safetensors",
+    "source": "hf://kyutai/tts-voices/expresso/ex03-ex01_happy_001_channel1_334s.wav",
+    "speaker": "ex03",
+    "license": "CC-BY-NC-4.0"
+  },
+  "sad": {
+    "file": "sad.safetensors",
+    "source": "hf://kyutai/tts-voices/expresso/ex03-ex02_sad-sympathetic_001_channel1_454s.wav",
+    "speaker": "ex03",
+    "license": "CC-BY-NC-4.0"
+  },
+  "calm": {
+    "file": "calm.safetensors",
+    "source": "hf://kyutai/tts-voices/expresso/ex03-ex01_calm_001_channel1_1143s.wav",
+    "speaker": "ex03",
+    "license": "CC-BY-NC-4.0"
+  },
+  "excited": {
+    "file": "excited.safetensors",
+    "source": "hf://kyutai/tts-voices/expresso/ex03-ex01_laughing_001_channel1_188s.wav",
+    "speaker": "ex03",
+    "license": "CC-BY-NC-4.0"
+  }
+}

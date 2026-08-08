@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+
+# Voice states are rebuildable build artifacts (scripts/build_voice_bank.py);
+# the Expresso-derived ones are CC BY-NC and must not be committed.
+# voices/manifest.json stays tracked.
+voices/*.safetensors
+voices/samples/
+
+# Runtime debug output
+debug_last_utterance.wav
+
+# macOS
+.DS_Store

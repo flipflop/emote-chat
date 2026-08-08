@@ -1,0 +1,18 @@
+# emote-chat backend — Python 3.11, macOS arm64 (CPU-only).
+# On macOS the default PyPI torch wheels are already CPU-only; no extra index needed.
+
+pocket-tts==2.1.0
+funasr>=1.2.6,<1.3
+
+fastapi>=0.115,<1.0
+uvicorn>=0.30,<1.0
+
+# pocket-tts needs torch>=2.5 (older versions generate wrong audio).
+torch>=2.5,<2.10
+torchaudio>=2.5,<2.10
+
+# WAV decode for /api/emotion (scipy also available via pocket-tts).
+soundfile>=0.12
+
+# Ollama HTTP client.
+requests>=2.20

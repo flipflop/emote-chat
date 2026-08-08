@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1116">
+  <title>Emotion Chat</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Emotion Chat</h1>
+    <div class="status-strip" aria-label="Service health">
+      <span id="pill-stt" class="pill unknown">STT</span>
+      <span id="pill-emotion" class="pill unknown">Emotion</span>
+      <span id="pill-ollama" class="pill unknown">LLM</span>
+      <span id="pill-tts" class="pill unknown">TTS</span>
+    </div>
+    <button id="settings-btn" class="gear-btn" type="button" aria-expanded="false"
+            aria-controls="settings-panel" title="Settings">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <circle cx="12" cy="12" r="3.2" fill="none"
+                stroke="currentColor" stroke-width="1.8"/>
+        <path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2.1-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.4h-4L9.5 5a7.6 7.6 0 0 0-2.6 1.5l-2.4-1-2 3.4 2.1 1.6a7.6 7.6 0 0 0 0 3l-2.1 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.5 2.6h4l.5-2.6a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4z"
+              fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <div id="settings-backdrop" class="settings-backdrop"></div>
+  <section id="settings-panel" class="settings-panel" aria-label="Settings">
+    <h2>Settings</h2>
+    <label class="settings-label" for="voice-select">Voice</label>
+    <div class="voice-row">
+      <select id="voice-select" aria-label="Assistant voice">
+        <option value="">Emotion bank — voice varies with mood</option>
+      </select>
+      <button id="voice-preview-btn" class="preview-btn" type="button">Preview</button>
+    </div>
+    <div id="voice-note" class="settings-note" role="status"></div>
+    <label class="settings-label model-label" for="model-select">Model</label>
+    <select id="model-select" aria-label="Chat model"></select>
+    <div class="settings-hint">First reply after switching models may take up to a minute while it loads.</div>
+  </section>
+
+  <main id="messages" class="messages" aria-live="polite"></main>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <footer class="controls">
+    <form id="text-form" class="text-row" novalidate>
+      <div id="text-row" class="text-row-inner">
+        <input id="text-input" type="text" inputmode="text" autocomplete="off"
+               placeholder="Type a message instead…" aria-label="Type a message">
+        <button type="submit" class="send-btn">Send</button>
+      </div>
+    </form>
+
+    <div class="button-row">
+      <button id="keyboard-btn" class="side-btn" type="button"
+              aria-pressed="false" title="Toggle text input">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <rect x="2" y="6" width="20" height="12" rx="2" fill="none"
+                stroke="currentColor" stroke-width="1.6"/>
+          <path d="M5 9.5h1.5M9 9.5h1.5M13 9.5h1.5M17 9.5h1.5M5 12.5h1.5M9 12.5h1.5M13 12.5h1.5M17 12.5h1.5M7 15.5h10"
+                stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="talk-wrap">
+        <button id="talk-btn" class="talk-btn" type="button" data-state="idle"
+                aria-label="Push to talk">
+          <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">
+            <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/>
+            <path d="M6 11a6 6 0 0 0 12 0M12 17v4M8.5 21h7" fill="none"
+                  stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div id="talk-label" class="talk-label">Tap to talk</div>
+      </div>
+
+      <button id="mute-btn" class="side-btn" type="button"
+              aria-pressed="false" title="Mute voice replies">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+          <path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"
+                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path class="slash" d="M4.5 4.5l15 15" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

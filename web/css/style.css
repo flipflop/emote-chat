@@ -1,0 +1,510 @@
+/* Emotion Chat — dark, mobile-first, fully offline (system fonts only). */
+
+:root {
+  --bg: #0e1116;
+  --bg-raised: #171c24;
+  --bg-bubble-user: #2b5cab;
+  --bg-bubble-asst: #222937;
+  --fg: #e8ecf2;
+  --fg-dim: #93a0b4;
+  --accent: #3d82f6;
+  --accent-hot: #e5484d;
+  --ok: #46a758;
+  --bad: #e5484d;
+  --unknown: #5a6472;
+  --radius: 18px;
+  /* Emotion badge colours (detected + expressed sets share hues where names overlap). */
+  --emo-happy: #e9b949;
+  --emo-surprised: #b473f5;
+  --emo-negative: #e06553;
+  --emo-neutral: #7d8a9c;
+  --emo-sad: #5e9ed6;
+  --emo-calm: #4fb8a8;
+  --emo-excited: #f077aa;
+  --emo-unknown: #5a6472;
+  --emo-pending: #3a4351;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  height: 100dvh;
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ------------------------------------------------------------------ top bar */
+
+.topbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 10px;
+  background: var(--bg-raised);
+  border-bottom: 1px solid #232b38;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.status-strip {
+  display: flex;
+  gap: 6px;
+}
+
+.pill {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  padding: 3px 8px 3px 16px;
+  border-radius: 999px;
+  background: #202836;
+  color: var(--fg-dim);
+  position: relative;
+}
+
+.pill::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--unknown);
+}
+
+.pill.ok::before { background: var(--ok); }
+.pill.bad::before { background: var(--bad); }
+.pill.unknown::before { background: var(--unknown); }
+
+/* Keep title + pills + gear on one line on narrow phones (≤ ~375px). */
+@media (max-width: 420px) {
+  .topbar h1 { font-size: 15px; }
+  .status-strip { gap: 4px; }
+  .pill { font-size: 10px; padding: 3px 6px 3px 14px; }
+}
+
+/* ------------------------------------------------------------------ settings */
+
+.gear-btn {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #2a3443;
+  background: #10151d;
+  color: var(--fg-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gear-btn.active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.settings-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 6, 10, 0.55);
+  z-index: 30;
+  display: none;
+}
+
+.settings-backdrop.open { display: block; }
+
+/* Lightweight panel anchored under the top bar; full-width minus margins on
+   phones (375px-friendly), capped and right-aligned on wider screens. */
+.settings-panel {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 56px);
+  right: 10px;
+  left: 10px;
+  max-width: 400px;
+  margin-left: auto;
+  background: var(--bg-raised);
+  border: 1px solid #2a3443;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  z-index: 31;
+  display: none;
+}
+
+.settings-panel.open { display: block; }
+
+.settings-panel h2 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.settings-label {
+  display: block;
+  font-size: 12px;
+  color: var(--fg-dim);
+  margin-bottom: 6px;
+}
+
+.voice-row {
+  display: flex;
+  gap: 8px;
+}
+
+#voice-select,
+#model-select {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px; /* thumb-sized */
+  background: #10151d;
+  border: 1px solid #2a3443;
+  border-radius: 12px;
+  color: var(--fg);
+  font-size: 16px; /* ≥16px prevents iOS zoom-on-focus */
+  padding: 0 10px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+#voice-select:focus,
+#model-select:focus { border-color: var(--accent); }
+
+/* Model dropdown: full-width (no side button), extra gap above its label. */
+.model-label { margin-top: 14px; }
+
+#model-select {
+  display: block;
+  width: 100%;
+}
+
+#model-select:disabled { color: var(--fg-dim); } /* "Ollama unreachable" */
+
+.preview-btn {
+  flex: none;
+  min-height: 46px; /* thumb-sized */
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 0 16px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.preview-btn:active { filter: brightness(0.85); }
+
+.settings-note {
+  display: none;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--fg-dim);
+}
+
+.settings-note.show { display: block; }
+
+/* Always-visible muted hint (e.g. model-switch load-time warning). */
+.settings-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--fg-dim);
+}
+
+/* ------------------------------------------------------------------ messages */
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 85%;
+}
+
+.msg.user { align-self: flex-end; align-items: flex-end; }
+.msg.assistant { align-self: flex-start; align-items: flex-start; }
+
+.bubble {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.msg.user .bubble {
+  background: var(--bg-bubble-user);
+  border-bottom-right-radius: 6px;
+}
+
+.msg.assistant .bubble {
+  background: var(--bg-bubble-asst);
+  border-bottom-left-radius: 6px;
+}
+
+.msg.live .bubble {
+  background: transparent;
+  border: 1.5px dashed var(--accent);
+  color: var(--fg-dim);
+  animation: live-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  0%, 100% { border-color: var(--accent); }
+  50% { border-color: #2a3c5e; }
+}
+
+.bubble .text { white-space: pre-wrap; }
+
+/* Emotion badge — small labelled pill inside the bubble, below the text. */
+.badge {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #0d1014;
+  background: var(--emo-pending);
+}
+
+.badge-pending { background: var(--emo-pending); color: var(--fg-dim); }
+.badge-unknown { background: var(--emo-unknown); color: var(--fg); }
+.badge-happy { background: var(--emo-happy); }
+.badge-surprised { background: var(--emo-surprised); }
+.badge-negative { background: var(--emo-negative); }
+.badge-neutral { background: var(--emo-neutral); color: #10141a; }
+.badge-sad { background: var(--emo-sad); }
+.badge-calm { background: var(--emo-calm); }
+.badge-excited { background: var(--emo-excited); }
+
+.note {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--fg-dim);
+  font-style: italic;
+}
+
+.system-note {
+  align-self: center;
+  max-width: 92%;
+  text-align: center;
+  font-size: 12px;
+  color: var(--fg-dim);
+  background: #1a212c;
+  border: 1px solid #26303f;
+  border-radius: 10px;
+  padding: 6px 12px;
+}
+
+/* ------------------------------------------------------------------ toast */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 170px;
+  transform: translate(-50%, 12px);
+  max-width: min(92vw, 420px);
+  background: #26170f;
+  border: 1px solid #7a4a1f;
+  color: #f5c98a;
+  font-size: 13px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 20;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------------------------------------------ controls */
+
+.controls {
+  flex: none;
+  padding: 8px 14px calc(env(safe-area-inset-bottom, 0px) + 12px);
+  background: var(--bg-raised);
+  border-top: 1px solid #232b38;
+}
+
+/* Text-only fallback row (hidden until toggled or when STT is unavailable). */
+.text-row-inner {
+  display: none;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.text-row-inner.show { display: flex; }
+
+#text-input {
+  flex: 1;
+  min-width: 0;
+  background: #10151d;
+  border: 1px solid #2a3443;
+  border-radius: 12px;
+  color: var(--fg);
+  font-size: 16px; /* ≥16px prevents iOS zoom-on-focus */
+  padding: 10px 12px;
+  outline: none;
+}
+
+#text-input:focus { border-color: var(--accent); }
+
+.send-btn {
+  flex: none;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 0 18px;
+  cursor: pointer;
+}
+
+.send-btn:active { filter: brightness(0.85); }
+
+.button-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.side-btn {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #2a3443;
+  background: #10151d;
+  color: var(--fg-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.side-btn.active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Mute icon: slash only shows when muted (button .active). */
+#mute-btn .slash { display: none; }
+#mute-btn.active .slash { display: block; }
+#mute-btn.active .wave { display: none; }
+#mute-btn.active { color: var(--accent-hot); border-color: var(--accent-hot); }
+
+.talk-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.talk-btn {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(61, 130, 246, 0.35);
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.talk-btn:active { transform: scale(0.96); }
+
+.talk-btn[data-state="listening"] {
+  background: var(--accent-hot);
+  box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.5);
+  animation: talk-pulse 1.4s ease-out infinite;
+}
+
+@keyframes talk-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.45); }
+  70% { box-shadow: 0 0 0 16px rgba(229, 72, 77, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(229, 72, 77, 0); }
+}
+
+.talk-btn[data-state="thinking"] {
+  background: #2a3443;
+  color: var(--fg-dim);
+  box-shadow: none;
+  cursor: default;
+}
+
+.talk-btn[data-state="speaking"] {
+  background: var(--ok);
+  box-shadow: 0 4px 18px rgba(70, 167, 88, 0.35);
+}
+
+.talk-label {
+  font-size: 12px;
+  color: var(--fg-dim);
+  min-height: 15px;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ ≥600px */
+
+@media (min-width: 600px) {
+  .messages {
+    padding: 18px max(16px, calc((100vw - 640px) / 2)) 10px;
+  }
+  .controls {
+    padding-left: max(16px, calc((100vw - 640px) / 2));
+    padding-right: max(16px, calc((100vw - 640px) / 2));
+  }
+  .msg { max-width: 75%; }
+}
